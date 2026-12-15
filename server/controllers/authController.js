@@ -1,5 +1,6 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const mongoose = require('mongoose');
 const User = require('../models/User');
 
 const generateToken = (userId) => {
@@ -13,6 +14,12 @@ const generateToken = (userId) => {
 // @route POST /api/auth/register
 exports.register = async (req, res) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        success: false,
+        message: 'Database is not connected. Please set MONGODB_URI in your server environment.'
+      });
+    }
     const { username, displayName, password, avatar } = req.body;
 
     if (!username || !displayName || !password) {
@@ -72,6 +79,12 @@ exports.register = async (req, res) => {
 // @route POST /api/auth/login
 exports.login = async (req, res) => {
   try {
+    if (mongoose.connection.readyState !== 1) {
+      return res.status(503).json({
+        success: false,
+        message: 'Database is not connected. Please set MONGODB_URI in your server environment.'
+      });
+    }
     const { username, password } = req.body;
 
     if (!username || !password) {

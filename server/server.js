@@ -8,6 +8,7 @@ const cors = require('cors');
 const morgan = require('morgan');
 const compression = require('compression');
 const rateLimit = require('express-rate-limit');
+const mongoose = require('mongoose');
 const { Server } = require('socket.io');
 
 const { connectDB, closeDB } = require('./config/db');
@@ -21,6 +22,7 @@ const uploadRoutes = require('./routes/uploadRoutes');
 const vaultRoutes = require('./routes/vaultRoutes');
 
 const app = express();
+app.set('trust proxy', 1);
 const server = http.createServer(app);
 
 // Gzip / Brotli compression for production performance
@@ -98,6 +100,7 @@ app.get('/api/health', (req, res) => {
   res.status(200).json({
     status: 'ok',
     environment: process.env.NODE_ENV || 'development',
+    dbConnected: mongoose.connection.readyState === 1,
     time: new Date().toISOString()
   });
 });
