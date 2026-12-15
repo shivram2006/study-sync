@@ -18,6 +18,7 @@ const userRoutes = require('./routes/userRoutes');
 const friendRoutes = require('./routes/friendRoutes');
 const chatRoutes = require('./routes/chatRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
+const vaultRoutes = require('./routes/vaultRoutes');
 
 const app = express();
 const server = http.createServer(app);
@@ -107,6 +108,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/friends', friendRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/upload', uploadRoutes);
+app.use('/api/vault', vaultRoutes);
 
 // Production Frontend Static Serving (SPA Fallback)
 const clientDistPath = path.join(__dirname, '..', 'client', 'dist');

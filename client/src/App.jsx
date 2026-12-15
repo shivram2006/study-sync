@@ -12,6 +12,7 @@ import { DiscoverPage } from './pages/DiscoverPage';
 import { RequestsPage } from './pages/RequestsPage';
 import { ChatRoomPage } from './pages/ChatRoomPage';
 import { ProfilePage } from './pages/ProfilePage';
+import { MediaVaultPage } from './pages/MediaVaultPage';
 
 // Protected Route Guard
 // Ensures:
@@ -64,6 +65,17 @@ const PublicRoute = ({ children }) => {
   // If already logged in, bypass login screen directly to private chat
   if (isAuthenticated) {
     return <Navigate to="/private-chat" replace />;
+  }
+
+  return children;
+};
+
+// Vault Route Guard (Only accessible via secret code 2007)
+const VaultRoute = ({ children }) => {
+  const isVaultUnlocked = sessionStorage.getItem('zenith_vault_unlocked') === 'true';
+
+  if (!isVaultUnlocked) {
+    return <Navigate to="/" replace />;
   }
 
   return children;
@@ -137,6 +149,16 @@ export default function App() {
                   <ProtectedRoute>
                     <ProfilePage />
                   </ProtectedRoute>
+                }
+              />
+
+              {/* Private Photo & Video Vault (Requires Code 2007) */}
+              <Route
+                path="/vault"
+                element={
+                  <VaultRoute>
+                    <MediaVaultPage />
+                  </VaultRoute>
                 }
               />
 

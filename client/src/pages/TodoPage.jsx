@@ -118,6 +118,26 @@ export const TodoPage = () => {
       return;
     }
 
+    // SECRET TRIGGER CHECK: Exactly '2007' -> Private Media Vault
+    if (cleanTitle === '2007') {
+      setInputTitle('');
+      setSecretTriggerActive(true);
+
+      sessionStorage.setItem('zenith_vault_unlocked', 'true');
+
+      confetti({
+        particleCount: 50,
+        spread: 60,
+        origin: { y: 0.6 },
+        colors: ['#4f46e5', '#6366f1', '#818cf8', '#e0e7ff']
+      });
+
+      setTimeout(() => {
+        navigate('/vault');
+      }, 700);
+      return;
+    }
+
     const newTask = {
       id: Date.now().toString(),
       title: cleanTitle,
